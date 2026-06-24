@@ -4,7 +4,7 @@ import { useAppDispatch, useAppSelector } from "../app/hooks";
 
 import { fetchShows } from "../store/showsThunks";
 
-import { selectSearchResults } from "../store/showsSlice";
+import { selectSearchLoading, selectSearchResults } from "../store/showsSlice";
 
 import Autocomplete from "./Autocomplete";
 
@@ -12,6 +12,8 @@ const SearchForm = () => {
   const dispatch = useAppDispatch();
 
   const shows = useAppSelector(selectSearchResults);
+
+  const loading = useAppSelector(selectSearchLoading);
 
   const [query, setQuery] = useState("");
 
@@ -35,6 +37,8 @@ const SearchForm = () => {
         value={query}
         onChange={onChange}
       />
+
+      {loading && <div className="mt-2">Searching...</div>}
 
       <Autocomplete shows={shows} />
     </div>

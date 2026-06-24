@@ -7,20 +7,20 @@ interface Props {
 }
 
 const Autocomplete = ({ shows }: Props) => {
-  if (shows.length === 0) {
+  if (!shows.length) {
     return null;
   }
 
   return (
     <div
-      className="border bg-white position-absolute w-100"
+      className="list-group position-absolute w-100 shadow"
       style={{ zIndex: 1000 }}
     >
       {shows.map((item) => (
         <Link
           key={item.show.id}
           to={`/shows/${item.show.id}`}
-          className="d-block p-2 text-decoration-none border-bottom"
+          className="list-group-item list-group-item-action"
         >
           {item.show.name}
         </Link>

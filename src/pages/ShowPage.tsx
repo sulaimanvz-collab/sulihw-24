@@ -8,6 +8,7 @@ import { fetchShowById } from "../store/showsThunks";
 import { selectSelectedShow, selectShowLoading } from "../store/showsSlice";
 
 import SearchForm from "../components/SearchForm";
+import Spinner from "../components/Spinner";
 
 const ShowPage = () => {
   const { id } = useParams();
@@ -27,7 +28,7 @@ const ShowPage = () => {
     return (
       <div className="container mt-4">
         <SearchForm />
-        <p className="mt-3">Loading...</p>
+        <Spinner />
       </div>
     );
   }
