@@ -1,13 +1,14 @@
 import { Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
+import ShowPage from "./pages/ShowPage";
 
 const App = () => {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
 
-      <Route path="/shows/:id" element={<div>Show page</div>} />
+      <Route path="/shows/:id" element={<ShowPage />} />
     </Routes>
   );
 };
